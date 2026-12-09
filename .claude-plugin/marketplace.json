@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Skills for building Delightex Nova 3D scenes with AI in the VR interactive marketing course.",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {
       "name": "delightex-nova",
       "source": "./plugins/delightex-nova",
       "description": "Turn a rough idea for a Delightex Nova scene into a 5-part prompt (SCOPE/TARGET/BEHAVIOR/LIMIT/CHECK), then build and test it with the Nova MCP.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "category": "education",
       "keywords": ["delightex", "nova", "3d", "vr", "mcp", "education"]
     }

@@ -9,15 +9,15 @@ Use this whenever someone mentions Delightex, Nova, Dexi, a nova.delightex.com p
 asks for a 3D/VR scene, NPC, showroom or game to be built or changed — even in one vague
 sentence and even if they never say "prompt" or "MCP".
 
-Students know what they want to *see*, not how Nova works. They write 「做一個 BMW 展間，車子要能轉」
+Students know what they want to *see*, not how Nova works. They write "make a BMW showroom where the car spins"
 and leave out where, which objects, what triggers it, what must not break, and how to tell
 it worked. Fill those gaps with sensible defaults, show the completed prompt so they learn
 the pattern, then build it and prove it works.
 
 ## How to talk to students
-- Reply in the student's language (Traditional Chinese, Taiwan wording, if they write Chinese).
-- Short sentences, no code in replies unless asked. Say "物件" not "item handle", "腳本" not
-  "play-mode script". Nova UI words (Play, Scene, Publish) stay in English.
+- Reply in the student's language (English by default; Traditional Chinese with Taiwan wording if they write Chinese).
+- Short sentences, no code in replies unless asked. Say "object" not "item handle", "script"
+  not "play-mode script". Nova UI words (Play, Scene, Publish) stay in English.
 - Never paste raw tool output or long logs; summarize what it means for their scene.
 - One decision question at most per reply, with your recommended option first.
 
@@ -26,7 +26,7 @@ the pattern, then build it and prove it works.
 | # | Part | Question it answers | Typical gap |
 |---|---|---|---|
 | 01 | **SCOPE** | Which project and scene? | No scene named |
-| 02 | **TARGET** | Which items to use or create? | Vague nouns ("車子") instead of exact names |
+| 02 | **TARGET** | Which items to use or create? | Vague nouns ("the car") instead of exact names |
 | 03 | **BEHAVIOR** | Visitor action → response | No trigger, numbers or timing |
 | 04 | **LIMIT** | What must stay unchanged? | Never stated; AI rewrites working parts |
 | 05 | **CHECK** | What must happen in Play? | Never stated; nobody knows when it is done |
@@ -48,8 +48,8 @@ the one matching their words; ask only if two are equally likely. Real item name
 and scripts answer most gaps without bothering the student.
 
 ### Step 2 — Translate the rough idea
-Map their words with `references/vocabulary.md` (「會講話」→ AI NPC, 「可以開」→ WASD driving
-script, 「點了跳出來」→ click + panel). Fill all five parts:
+Map their words with `references/vocabulary.md` ("can talk" → AI NPC, "drivable" → WASD driving
+script, "click and something pops up" → click + panel). Fill all five parts:
 - **SCOPE**: the scene whose name matches their words, else the active one.
 - **TARGET**: exact names from `scene_get_info`; new objects get a library model or
   primitives with a proposed unique English name.
@@ -58,17 +58,17 @@ script, 「點了跳出來」→ click + panel). Fill all five parts:
 - **CHECK**: 2–4 Play results a person can see and a test can measure, including one that
   the student can actually *see* it (on screen, in view).
 
-If the request contains several features (「放車、加店員、還要計分」), split it: one five-part
+If the request contains several features ("add a car, a salesperson, and scoring"), split it: one five-part
 prompt per feature, build them one at a time, test each before the next.
 
 ### Step 3 — Show the prompt, ask at most what matters
-Show the five-row block, marking assumptions 「（預設）」:
+Show the five-row block, marking assumptions "(default)":
 ```
-01 SCOPE    場景「BMW 4S Center」
-02 TARGET   「Hero BMW」與轉台「Hero turntable top」
-03 BEHAVIOR 進入 Play 後轉台帶著車慢慢旋轉，每 20 秒轉一圈（預設）
-04 LIMIT    不動其他場景、現有 NPC、相機與既有腳本
-05 CHECK    Play 5 秒內車子位置不變、朝向有改變；NPC 仍可對話
+01 SCOPE    Scene "BMW 4S Center"
+02 TARGET   "Hero BMW" and turntable "Hero turntable top"
+03 BEHAVIOR After Play starts, the turntable slowly rotates the car, one turn every 20 s (default)
+04 LIMIT    Don't touch other scenes, the existing NPC, the camera or existing scripts
+05 CHECK    Within 5 s of Play the car stays in place but its facing changes; the NPC can still chat
 ```
 Ask **one** question only if an assumption changes the result a lot (which scene, delete
 vs keep, which of two cars). Otherwise say you'll build with these defaults and go ahead.
@@ -76,7 +76,7 @@ vs keep, which of two cars). Otherwise say you'll build with these defaults and 
 ### Step 4 — Build safely
 - **Safety net first.** Nova MCP has no undo. Before deleting, moving or restyling existing
   items, or editing an existing script, duplicate the scene with
-  `scene_apply_action {action:"duplicate", name:"<scene> 備份 <date>"}` (or `script_read` and keep
+  `scene_apply_action {action:"duplicate", name:"<scene> backup <date>"}` (or `script_read` and keep
   the old script text). Pure additions don't need a backup.
 - Static layout with `scene_builder_run`, behavior with `script_create_or_update`, smallest
   change that satisfies the prompt. LIMIT is binding.
@@ -95,24 +95,24 @@ screenshot contradicts a passing CHECK, fix it and add an assertion that would h
 If fixing changed a default (position, radius, language), say so.
 
 ### Step 6 — Teach back (keep it short)
-1. 結果：one or two plain sentences on what changed, plus the screenshot.
-2. CHECK 表：each line ✅/❌ with the measured value.
-3. 最終 prompt：the five-part prompt with the real values, ready to reuse.
-4. 下次可以這樣寫：one tip on which part their request was missing.
-5. 你要自己做的事：e.g. press Play to try it, **Publish again** if the project is shared
+1. Result: one or two plain sentences on what changed, plus the screenshot.
+2. CHECK table: each line ✅/❌ with the measured value.
+3. Final prompt: the five-part prompt with the real values, ready to reuse.
+4. Next time, write it like this: one tip on which part their request was missing.
+5. What you need to do yourself: e.g. press Play to try it, **Publish again** if the project is shared
    (edits don't update a published link), import a blocked upload.
-6. 新增了什麼：the created items/scripts and the backup scene name, so they can undo.
+6. What was added: the created items/scripts and the backup scene name, so they can undo.
 
-## Fix requests (「撞到減速太多」「按鈕壞了」)
+## Fix requests ("crashing slows me down too much", "the button is broken")
 TARGET is the existing script/item; BEHAVIOR states *before → after* with numbers
-(「撞擊後速度保留 80% → 95%」). `script_read` first, change only the relevant lines, and make
+("after a crash keep 80% → 95% of speed"). `script_read` first, change only the relevant lines, and make
 CHECK compare against the old behavior.
 
-## Prompt-only requests (「幫我寫 prompt 給 Dexi」 / no Nova connection)
+## Prompt-only requests ("write me a prompt for Dexi" / no Nova connection)
 Do Steps 2–3 and stop: the five-part prompt ready to paste, plus the tip. Use
 `references/student-prompt-card.md` if they want a blank template to fill in themselves.
 
-## Undo requests (「剛剛那個刪掉」「還原」)
+## Undo requests ("delete what you just added", "undo")
 Delete exactly the items/scripts you listed as created (`scene_builder_run` with
 `ItemHandle.getByName(name).delete()`; `script_delete`), or point to the backup scene and
 offer to make it active. Never delete anything you did not create without asking.

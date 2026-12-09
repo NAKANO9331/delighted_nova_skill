@@ -1,31 +1,31 @@
-# 五段式 Prompt 填空卡（給學生）
+# Five-part prompt card (for students)
 
-把下面整段複製到 Claude、ChatGPT 或 Dexi，填好【】裡的內容即可。不知道的格子可以寫「你決定」。
+Copy the whole block below into Claude, ChatGPT or Dexi and fill in the [brackets]. If you don't know what to put in a slot, write "you decide".
 
 ```
-請在 Delightex Nova 幫我完成以下修改：
+Please make the following change in Delightex Nova:
 
-01 SCOPE    專案【專案名稱】，場景【場景名稱】
-02 TARGET   使用／新增【物件名稱或描述，例如：入口旁的藍色歡迎牌】
-03 BEHAVIOR 當玩家【做什麼，例如：走到 3 公尺內／點擊／按 E】
-            就會【發生什麼，例如：畫面上方出現歡迎文字 4 秒】
-04 LIMIT    不要改動【要保護的東西，例如：其他場景、現有的車和 NPC、既有腳本】
-05 CHECK    完成後在 Play 裡應該看到【可以檢查的結果，例如：走近 1 秒內出現文字，4 秒後消失】
+01 SCOPE    Project [project name], scene [scene name]
+02 TARGET   Use / add [item name or description, e.g. a blue welcome sign next to the entrance]
+03 BEHAVIOR When the player [does what, e.g. walks within 3 m / clicks / presses E]
+            then [what happens, e.g. a welcome message appears at the top of the screen for 4 s]
+04 LIMIT    Do not change [what to protect, e.g. other scenes, the existing cars and NPCs, existing scripts]
+05 CHECK    After it's done, in Play I should see [a checkable result, e.g. the message appears within 1 s of walking up and disappears after 4 s]
 
-做完請測試 CHECK，並告訴我每一項是否通過。
+When you're done, test the CHECK and tell me whether each item passed.
 ```
 
-## 寫好每一段的小技巧
-| 段落 | 寫得模糊 | 寫得清楚 |
+## Tips for each part
+| Part | Vague | Clear |
 |---|---|---|
-| SCOPE | 「在遊戲裡」 | 「場景 BMW 4S Center」 |
-| TARGET | 「那台車」 | 「轉台上的 Hero BMW」 |
-| BEHAVIOR | 「車要能轉」 | 「進入 Play 後每 20 秒轉一圈」 |
-| LIMIT | （沒寫） | 「不要動其他車和 NPC」 |
-| CHECK | 「看起來不錯」 | 「Play 5 秒內車子朝向有改變」 |
+| SCOPE | "in the game" | "scene BMW 4S Center" |
+| TARGET | "that car" | "the Hero BMW on the turntable" |
+| BEHAVIOR | "the car should spin" | "after Play starts, one full turn every 20 s" |
+| LIMIT | (left out) | "don't touch the other cars or the NPC" |
+| CHECK | "looks good" | "within 5 s of Play the car's facing has changed" |
 
-## 常見提醒
-- 一次只要一個功能，做好、測好再加下一個。
-- 數字比形容詞好用：公尺、秒、速度、顏色代碼。
-- 畫面上的文字（按鈕、提示卡）目前請用英文，中文可能會變成方塊。
-- 專案如果已經分享（Publish），改完要再 Publish 一次，分享連結才會更新。
+## Reminders
+- One feature at a time. Build it, test it, then add the next.
+- Numbers beat adjectives: meters, seconds, speed, color codes.
+- Write on-screen text (buttons, pop-ups) in English. Chinese and emoji can show up as empty boxes.
+- If the project is already shared (Publish), publish again after changes so the shared link updates.
