@@ -1,0 +1,9 @@
+{
+  "name": "delightex-nova",
+  "version": "1.0.0",
+  "description": "Turn a rough idea for a Delightex Nova scene into a 5-part prompt (SCOPE/TARGET/BEHAVIOR/LIMIT/CHECK), then build and test it with the Nova MCP.",
+  "author": {
+    "name": "VR Interactive Marketing Course"
+  },
+  "keywords": ["delightex", "nova", "3d", "vr", "mcp", "education"]
+}

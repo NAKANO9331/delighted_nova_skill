@@ -1,0 +1,40 @@
+# Push a tag like v1.0.1 to build dist/delightex-nova.zip and publish it as a GitHub Release.
+# Students download it from:
+#   https://github.com/NAKANO9331/delighted_nova_skill/releases/latest/download/delightex-nova.zip
+name: Release skill zip
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check tag matches plugin version
+        run: |
+          version=$(python -c "import json;print(json.load(open('plugins/delightex-nova/.claude-plugin/plugin.json'))['version'])")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match plugin.json version $version" >&2
+            exit 1
+          fi
+
+      - name: Build and check zip
+        run: python scripts/build_zip.py
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/delightex-nova.zip \
+            --title "delightex-nova $GITHUB_REF_NAME" \
+            --generate-notes
