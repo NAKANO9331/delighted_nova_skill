@@ -2,42 +2,28 @@
 
 A skill that lets Claude build 3D scenes for you in Delightex Nova. Describe what you want in one sentence. Claude turns it into a five-part prompt (SCOPE / TARGET / BEHAVIOR / LIMIT / CHECK), builds it directly in your Nova project, and tests it automatically.
 
-## Setup (Claude desktop app, about 5 minutes)
+## Setup (Claude desktop app or claude.ai, about 5 minutes)
 
-Everything is done by clicking inside the Claude desktop app. No terminal or commands needed.
+**Step-by-step guide with screenshots:** https://claude.ai/artifact/5ueP9G4avpLc5sZtsaHRGN
 
-### 1. Download the skill
+1. **Settings → Capabilities** → turn on **Create and edit files**.
+2. **Plugins → Add → Add marketplace → Add from a repository**.
+3. Type `NAKANO9331/delighted_nova_skill` → **Use** → **Sync** (leave *Sync automatically* off).
+4. Click **Delightex nova** → **Add**. This installs the skill and the Nova connector together.
+5. Click **Connect** next to *nova* and sign in to Nova.
+6. Open a **new chat** and type: *I want the car to spin. Just write the prompt for me first.*
+   You should see **Loaded skill delightex-nova** and a five-line prompt (01 SCOPE … 05 CHECK).
 
-Download **[delightex-nova.zip](https://github.com/NAKANO9331/delighted_nova_skill/releases/latest/download/delightex-nova.zip)**.
-
-**Do not unzip it.**
-
-### 2. Upload the skill to Claude
-
-1. Open the Claude desktop app. Click your profile picture (bottom left) → **Settings → Capabilities**, and make sure **Code execution and file creation** is turned on.
-2. Go to **Customize → Skills** and click **+ → Create skill → Upload a skill**.
-3. Select the `delightex-nova.zip` you just downloaded.
-4. Check that **delightex-nova** appears in the list and its toggle is on.
-
-### 3. Connect Nova
-
-1. In your browser, open [delightex.com/nova/mcp](https://www.delightex.com/nova/mcp). On the **Claude** tab, click **Connect to Claude**.
-2. Claude opens the "Add custom connector" screen with the name `Delightex Nova` and the URL `https://mcp.nova.delightex.com/mcp` already filled in. Leave the other options as they are and click **Add**.
-3. Sign in to your Nova account on the page that opens and click Allow.
-
-### 4. Start a new chat and test
-
-Open a **new chat** in Claude's regular **Chat** view and type:
-
-> I want the car to spin. Just write the prompt for me first.
-
-If Claude replies with a five-line prompt from 01 SCOPE to 05 CHECK, the setup worked.
-
-Use the regular Chat view, not the Code tab. The Code tab cannot see skills you upload in Customize.
+To get updates: **Plugins** → marketplace menu (**…**) → **Check for updates**.
 
 ---
 
 ## Other ways to install (optional)
+
+### Upload the zip (if Add marketplace is not available)
+
+1. Download [delightex-nova.zip](https://github.com/NAKANO9331/delighted_nova_skill/releases/latest/download/delightex-nova.zip) (do not unzip).
+2. Upload it as a skill in Claude, then add the Nova connector from [delightex.com/nova/mcp](https://www.delightex.com/nova/mcp) → **Connect to Claude**.
 
 ### ChatGPT
 
